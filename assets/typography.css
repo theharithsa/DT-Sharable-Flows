@@ -1,0 +1,78 @@
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 100;
+  font-display: swap;
+  src: url("fonts/DTFlow-Hairline.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 200;
+  font-display: swap;
+  src: url("fonts/DTFlow-Thin.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/DTFlow-Extralight.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 350;
+  font-display: swap;
+  src: url("fonts/DTFlow-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/DTFlow-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/DTFlow-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/DTFlow-Semibold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/DTFlow-Bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/DTFlow-Extrabold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: DynatraceFlow;
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/DTFlow-Heavy.otf") format("opentype");
+}
+
+body {
+  font-family: DynatraceFlow, system-ui, sans-serif;
+  font-size-adjust: from-font;
+}
+
+button, input, select, textarea, pre, code, kbd, samp {
+  font-family: inherit;
+}

@@ -1,21 +1,3 @@
-@font-face {
-  font-family: Flow;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/DTFlow-Regular.otf) format("opentype");
-}
-@font-face {
-  font-family: Flow;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/DTFlow-Semibold.otf) format("opentype");
-}
-@font-face {
-  font-family: Flow;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/DTFlow-Bold.otf) format("opentype");
-}
 :root {
   color-scheme: light dark;
   --page: #f5f7fb;
@@ -50,10 +32,8 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--fg);
-  font:
-    14px/1.55 Flow,
-    system-ui,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
 }
 button,
 input,

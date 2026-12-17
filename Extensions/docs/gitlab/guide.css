@@ -180,10 +180,8 @@ summary:hover {
   margin: 5px 0;
 }
 code {
-  font:
-    13px/1.65 "Cascadia Mono",
-    Consolas,
-    monospace;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--code);
   overflow-wrap: anywhere;
   font-variant-ligatures: none;
