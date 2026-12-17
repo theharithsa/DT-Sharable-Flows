@@ -825,3 +825,75 @@ footer {
     font-size: 14px;
   }
 }
+
+/* Keep navigation feedback local to the selected control and the new content. */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  summary {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 120ms ease;
+  }
+  button:active,
+  summary:active {
+    transform: translateY(1px);
+  }
+  #issues button .ico {
+    transition: transform 180ms ease-out;
+  }
+  #issues button[aria-current="true"] .ico {
+    transform: scale(1.1);
+  }
+  #content > .hero,
+  #content > .line,
+  #content > .investigate,
+  .library #content > :is(h1, p, #tools, .box, #results) {
+    animation: guide-enter 230ms cubic-bezier(0.22, 0.7, 0.28, 1) backwards;
+  }
+  #content > .investigate {
+    animation-delay: 45ms;
+  }
+  .measure:focus {
+    animation: metric-focus 850ms ease-out;
+  }
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      transition:
+        block-size 210ms ease,
+        opacity 160ms ease,
+        content-visibility 210ms allow-discrete;
+    }
+    details:not([open])::details-content {
+      block-size: 0;
+      opacity: 0;
+    }
+    /* A metric jump needs the final layout before scrollIntoView runs. */
+    details:has(.measure:focus)::details-content {
+      transition: none;
+    }
+  }
+}
+@keyframes guide-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes metric-focus {
+  from {
+    background-color: var(--active);
+  }
+  to {
+    background-color: transparent;
+  }
+}

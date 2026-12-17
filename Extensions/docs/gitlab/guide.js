@@ -121,6 +121,7 @@ const grouped = () =>
     )
     .join("");
 function menu() {
+  $("issues").dataset.query = value("find");
   const words = value("find").trim().toLowerCase().split(/\s+/);
   $("issues").innerHTML =
     sections
@@ -142,8 +143,6 @@ function menu() {
         return hits.length
           ? '<span class="category">' +
               title +
-              " · " +
-              hits.length +
               "</span>" +
               hits
                 .map(
@@ -703,8 +702,15 @@ function render() {
     instructions();
     return;
   }
-  menu();
-  if (innerWidth > 900)
+  const list = $("issues");
+  if (list.dataset.query !== value("find")) menu();
+  for (const item of list.querySelectorAll("button")) {
+    item.setAttribute(
+      "aria-current",
+      String(Number(item.dataset.issue) === current),
+    );
+  }
+  if (innerWidth > 940)
     document
       .querySelector("#issues [aria-current=true]")
       ?.scrollIntoView({ block: "nearest" });
@@ -867,7 +873,8 @@ document.addEventListener("click", async (e) => {
   const { issue, copy, related } = btn.dataset;
   if (issue !== undefined) {
     $("find").value = "";
-    location.hash = "inc/" + issue;
+    if (location.hash === "#inc/" + issue) render();
+    else location.hash = "inc/" + issue;
   }
   if (related !== undefined) location.hash = "lib/" + related;
   if (copy) {
