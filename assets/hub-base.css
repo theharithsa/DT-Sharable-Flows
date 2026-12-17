@@ -1,0 +1,248 @@
+@font-face {
+  font-family: Flow;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/DTFlow-Regular.otf) format("opentype");
+}
+@font-face {
+  font-family: Flow;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/DTFlow-Semibold.otf) format("opentype");
+}
+@font-face {
+  font-family: Flow;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/DTFlow-Bold.otf) format("opentype");
+}
+:root {
+  color-scheme: light dark;
+  --page: #f5f7fb;
+  --surface: #fff;
+  --fg: #151e33;
+  --body: #35435b;
+  --muted: #53627b;
+  --line: #dce2ed;
+  --control: #b7c4d8;
+  --active: #e6efff;
+  --link: #104ab8;
+  --hover: #eff4fc;
+  --key: #f5f8fd;
+  --code: #163876;
+  --accent: #5e29e5;
+  --violet: #f4f0ff;
+  --ok: #056654;
+  --mint: #e5f8f3;
+  --warn: #824408;
+}
+:root:has(meta[content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(meta[content="light"]) {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--fg);
+  font:
+    14px/1.55 Flow,
+    system-ui,
+    sans-serif;
+}
+button,
+input,
+select {
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: 7px;
+  color: var(--fg);
+  padding: 8px 11px;
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+summary,
+a {
+  color: var(--link);
+  font-weight: 600;
+}
+button:hover {
+  background: var(--hover);
+  border-color: var(--link);
+}
+:focus-visible,
+.measure:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+::placeholder {
+  color: var(--muted);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h1 {
+  font-size: 28px;
+}
+h2 {
+  font-size: 19px;
+}
+h3 {
+  font-size: 16px;
+}
+p {
+  color: var(--body);
+  margin: 5px 0;
+}
+small,
+.hint,
+footer,
+.intro {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ico {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  vertical-align: middle;
+}
+aside {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+header,
+section,
+footer {
+  max-width: 1560px;
+  margin: auto;
+  padding: 0 3vw;
+}
+header,
+nav,
+nav button,
+.line,
+.intro,
+.rail b,
+#menu button,
+.key button,
+.brand {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 18px;
+  min-height: 64px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.brand {
+  padding: 10px 0;
+}
+.brand img {
+  display: block;
+  width: 120px;
+}
+.brand img.inverse {
+  display: none;
+}
+header > span {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+nav {
+  gap: 14px;
+  margin: auto;
+  align-self: stretch;
+}
+nav button {
+  border: none;
+  border-radius: 0;
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  padding: 3px 6px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+nav button[aria-pressed="true"] {
+  color: var(--link);
+  border-color: #1966ff;
+}
+#theme {
+  font-size: 13px;
+  padding: 6px 9px;
+  background: var(--page);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(meta[content="light"])) {
+    --page: #0c111e;
+    --surface: #151d2e;
+    --fg: #f1f5ff;
+    --body: #d2dcee;
+    --muted: #adbbd2;
+    --line: #303e56;
+    --control: #495e7e;
+    --active: #203967;
+    --link: #94bfff;
+    --hover: #222f47;
+    --key: #0b1426;
+    --code: #cde6ff;
+    --accent: #c8afff;
+    --violet: #241f41;
+    --ok: #5df2e0;
+    --mint: #0e3034;
+    --warn: #ffd093;
+  }
+  :root:not(:has(meta[content="light"])) .brand img {
+    display: none;
+  }
+  :root:not(:has(meta[content="light"])) .brand img.inverse {
+    display: block;
+  }
+}
+:root:has(meta[content="dark"]) {
+  --page: #0c111e;
+  --surface: #151d2e;
+  --fg: #f1f5ff;
+  --body: #d2dcee;
+  --muted: #adbbd2;
+  --line: #303e56;
+  --control: #495e7e;
+  --active: #203967;
+  --link: #94bfff;
+  --hover: #222f47;
+  --key: #0b1426;
+  --code: #cde6ff;
+  --accent: #c8afff;
+  --violet: #241f41;
+  --ok: #5df2e0;
+  --mint: #0e3034;
+  --warn: #ffd093;
+}
+:root:has(meta[content="dark"]) .brand img {
+  display: none;
+}
+:root:has(meta[content="dark"]) .brand img.inverse {
+  display: block;
+}

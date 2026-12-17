@@ -38,34 +38,6 @@ const icon = (i) =>
   '"/></svg>';
 const art =
   '<svg viewBox="0 0 360 200" fill="none" aria-hidden="true"><defs><linearGradient id="plane" x2="1" y2=".35"><stop stop-color="#2c71ff"/><stop offset="1" stop-color="#922bfb"/></linearGradient><linearGradient id="cap" x2="1" y2=".7"><stop stop-color="#6fffe6"/><stop offset="1" stop-color="#227fff"/></linearGradient><pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#a4abff" stroke-opacity=".17"/></pattern><g id="layer" stroke="#bcbfff" stroke-width="1.2"><path d="M-66 0 0-33 66 0v10L0 43l-66-33Z" fill="#4924bb"/><path d="M-66 0 0 33v10l-66-33Z" fill="#1c65ed"/><path d="M-66 0 0-33 66 0 0 33Z" fill="url(#plane)"/></g></defs><rect width="360" height="200" fill="url(#mesh)"/><g stroke-linejoin="round" stroke-width="2"><path d="M10 155 80 120 130 145 200 110 296 158 380 116M130 145 88 166 120 182" stroke="#9678ff"/><path d="M56 44 122 77 190 43 265 80 356 35M265 80 312 103 340 89" stroke="#54f5dd"/><path d="M190 126 272 167 246 180M86 103 150 71" stroke="#ff7fea"/></g><g fill="#5df2e0"><circle cx="56" cy="44" r="5"/><circle cx="340" cy="89" r="5"/><circle cx="265" cy="80" r="4"/></g><g fill="#caadff"><circle cx="80" cy="120" r="5"/><circle cx="296" cy="158" r="5"/><circle cx="120" cy="182" r="4"/></g><g transform="translate(192 130)"><use href="#layer"/><use href="#layer" y="-33"/><use href="#layer" y="-66"/><path d="M-66-66 0-99 66-66 0-33Z" fill="url(#cap)" stroke="#a0ffee"/><path d="M-37-66-19-57-14-72 4-55 11-72 21-65 37-73" stroke="#10265d" stroke-width="4" stroke-linejoin="round"/></g></svg>';
-const themeMeta = document.querySelector('meta[name="color-scheme"]');
-const themeSelect = $("theme");
-const preference = "dt-gitlab-guide-theme";
-function setAppearance(choice) {
-  themeSelect.value =
-    choice === "dark" || choice === "light" ? choice : "system";
-  themeMeta.content =
-    themeSelect.value === "system" ? "light dark" : themeSelect.value;
-  themeSelect.options[0].text =
-    "Auto · " +
-    (matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Light");
-}
-setAppearance(themeMeta.content);
-themeSelect.onchange = () => {
-  setAppearance(themeSelect.value);
-  try {
-    if (themeSelect.value === "system") localStorage.removeItem(preference);
-    else localStorage.setItem(preference, themeSelect.value);
-  } catch {
-    themeSelect.title = "Preference applies to this tab only.";
-  }
-};
-window.addEventListener("storage", (e) => {
-  if (e.key === preference || e.key === null) setAppearance(e.newValue);
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
-  setAppearance(themeSelect.value),
-);
 function readableKey(key) {
   const prefix = key.startsWith("gitlab.") ? "<span>gitlab.</span><wbr>" : "";
   return prefix + key.slice(prefix ? 7 : 0).replace(/([_.])/g, "$1<wbr>");
