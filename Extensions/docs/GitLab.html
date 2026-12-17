@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>GitLab incident guide | Dynatrace</title>
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("dt-gitlab-guide-theme");
+      if (saved === "light" || saved === "dark")
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {
+      /* The system theme works without storage. */
+    }
+  </script>
+  <link rel="icon" href="../../assets/favicon.png" />
+  <link rel="stylesheet" href="gitlab/guide.css" />
+  <aside>
+    <header>
+      <a
+        class="brand"
+        href="../../index.html#extensions"
+        aria-label="Dynatrace extensions"
+        ><img src="../../assets/dynatrace-logo-dark.svg" alt="Dynatrace" /><img
+          class="inverse"
+          src="../../assets/dynatrace-logo-1.svg"
+          alt="Dynatrace" /></a
+      ><span>GitLab incident guide</span>
+      <nav>
+        <button id="inc">Investigations</button
+        ><button id="lib">All metrics (359)</button
+        ><button id="how">How to measure</button>
+      </nav>
+      <select id="theme" aria-label="Color theme">
+        <option value="system">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </header>
+  </aside>
+  <section id="layout">
+    <div id="menu">
+      <h2>Incidents · 36</h2>
+      <div class="search">
+        <input
+          id="find"
+          type="search"
+          aria-label="Filter issues"
+          placeholder="Search incidents"
+        />
+      </div>
+      <div id="issues"></div>
+    </div>
+    <main id="content"></main>
+  </section>
+  <footer>
+    GitLab Prometheus extension 2.0.0 · One-minute collection · Suggested
+    investigations, no live tenant data.
+    <a
+      href="https://docs.gitlab.com/administration/monitoring/prometheus/gitlab_metrics/"
+      >GitLab metric reference ↗</a
+    >
+  </footer>
+  <script src="gitlab/catalog.js"></script>
+  <script src="gitlab/guide.js"></script>
+</html>
